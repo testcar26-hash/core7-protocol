@@ -1,6 +1,6 @@
 # Core-7: A 7-Key Deterministic Control Panel for LLMs, Microcontrollers & Agent Swarms
 
-**Open in Google Colab:** https://google.com
+**Open in Google Colab:** https://colab.research.google.com/drive/1pxKhPjAvsgLUlmf-rEMxlpKOzmIb20XM?usp=sharing
 
 **Full Technical White Paper:** see `CORE7_WHITEPAPER_EN.md` (English) and `CORE7_WHITEPAPER_RU.md` (Russian) in this repository.
 
@@ -40,7 +40,7 @@ Instead of generating **35+ lines** of manual state snapshots, locks, and nested
 
 * `#1-5:` ... `#1,2,3,4,5` — **Queue Guard:** If the LLM miscounts steps, the runtime blocks execution (`QueueMismatchError`) before touching hardware.
 * `&1:` — **Sandbox Branch:** Tests risky logic in isolation without mutating main memory.
-* `~2d` — **Time-Machine Rollback:** Physically erases the last 2 states in **~150 nanoseconds** (`x86_64`) or microseconds in SRAM.
+* `~2d` — **Time-Machine Rollback:** Physically erases the last 2 states in **~150 ns** (`x86_64`) or microseconds in static SRAM.
 * `&2: >5: @ext.set_rpm(temp)` — **Hardware & Legacy Bridge:** Calls your existing `C`, `Rust`, `C#`, `Python`, or `Assembly` functions with zero rewrites.
 * `^1m` — **Deterministic Merge:** Commits only verified state back to your host (`JSON_OUT`).
 
@@ -52,24 +52,24 @@ Run `python3 run_all_benchmarks.py` with zero API keys or internet access — it
 
 | Stack Layer | Environment / Benchmark | Compression / Savings | Speed / Footprint |
 | :--- | :--- | :---: | :---: |
-| **Edge AI & LoRa** | Static `C99` MCU (`0` `malloc`) vs Arduino C++ | **−90.8%** payload (`81 B`) / **−81.8%** tokens | **1,193 bytes** SRAM |
-| **Bare-Metal ASM** | `x86_64` Assembly Reverse-Engineering & Execution | **−71.4%** chars / **−59.4%** tokens | **~150 ns** rollback |
-| **Agent Tool Calling** | `JSON_IN → Core-7 → JSON_OUT` Bridge | **−83.7%** traffic / **−56.9%** tokens | **99.96 µs** |
-| **5 Host Languages** | `Rust`, `C# (.NET 8)`, `C++`, `Python`, `JS` | **−48% to −80%** code / **−22% to −72%** tokens | **1.44 – 31.8 µs** |
-| **Speech (TTS)** | `Compact TTS Markup` vs `SSML` | **−63.1%** tokens (**−87%** overhead) | **1.5 ms** XML compile |
-| **Agent Swarms** | `Core7SwarmOrchestrator` (hallucination purge) | **−20.4%** traffic (**0 API tokens** rollback) | **22.18 µs** |
+| **Edge AI & LoRa** | Static `C99` MCU (`0` `malloc`) vs Arduino C++ | **-90.8%** payload (`81 B`) / **-81.8%** tokens | **1,193 bytes** SRAM |
+| **Bare-Metal ASM** | `x86_64` Assembly Reverse-Engineering & Execution | **-71.4%** chars / **-59.4%** tokens | **~150 ns** rollback |
+| **Agent Tool Calling** | `JSON_IN -> Core-7 -> JSON_OUT` Bridge | **-83.7%** traffic / **-56.9%** tokens | **99.96 us** execution |
+| **5 Host Languages** | `Rust`, `C# (.NET 8)`, `C++`, `Python`, `JS` | **-48% to -80%** code / **-22% to -72%** tokens | **1.44 - 31.8 us** |
+| **Speech (TTS)** | `Compact TTS Markup` vs `SSML` | **-63.1%** tokens (**-87%** overhead) | **1.5 ms** XML compile |
+| **Agent Swarms** | `Core7SwarmOrchestrator` (hallucination purge) | **-20.4%** traffic (**0 API tokens** rollback) | **22.18 us** purge |
 
 ---
 
 ## What's Inside This Repository
 
 * `CORE7_WHITEPAPER_EN.md` & `CORE7_WHITEPAPER_RU.md` — Complete 8-part technical specification.
-* `run_all_benchmarks.py` — Single-command offline verification script.
+* `run_all_benchmarks.py` — Single-command offline verification script (`0` external dependencies).
 * `1_agent_runtime/` — Reference runtimes for `Python`, `C++`, `Rust`, `JS`, `C#` + `AGENT_RULES.md`.
 * `2_compact_tts_markup/` — Deterministic `SSML` compiler (`CompactSpeechBridge`).
 * `3_swarm_orchestrator/` — Multi-agent verification dispatcher (`Triad-Swarm`).
 * `4_embedded_asm_mcu/` — `x86_64` Assembly host & static `C99` microcontroller runtime.
-* `5_applied_benchmarks/` — Edge AI `LoRa` payloads (94–111 B), `JSON` Tool Bridge, and `SFT / GRPO` dataset + reward verifier (`3B–8B` models).
+* `5_applied_benchmarks/` — Edge AI `LoRa` payloads (`94-111 B`), `JSON` Tool Bridge, and `SFT / GRPO` dataset + reward verifier (`3B-8B` models).
 
 ---
 
