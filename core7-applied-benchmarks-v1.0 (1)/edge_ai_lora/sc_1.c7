@@ -1,0 +1,2 @@
+state &1: tilt += 35, stall = 1; rollback 2 (~2d);
+state &2 [p > 5]: thrust = @ext.set_thrust(tilt); flush ^1m;

@@ -1,0 +1,12 @@
+#1-10:
+&1: team = team + 4
+&1: budget = budget - 6000
+&1: risk = risk + 35
+~3d
+&2: >5: cloud_save = @ext.optimize_cloud(budget)
+&2: >5: risk = risk - 3
+&3: <1: outsource_cost = @ext.hire_freelance(team)
+&3: <1: team = team + 2
+^1m
+final_budget = budget + cloud_save - outsource_cost
+#1,2,3,4,5,6,7,8,9,10

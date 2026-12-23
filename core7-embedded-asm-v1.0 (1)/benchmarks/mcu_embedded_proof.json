@@ -1,0 +1,28 @@
+{
+  "timestamp_utc": "2026-12-23T07:27:49.934644+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "experiment": "Static C99 Microcontroller (0 bytes heap / no malloc) vs Arduino C++",
+  "comparison": {
+    "arduino_cpp_static": {
+      "bytes": 877,
+      "output_tokens": 291
+    },
+    "core7_ota_payload": {
+      "bytes": 81,
+      "output_tokens": 53,
+      "code": "#1-4:\n&1: temp = temp + 65, err = 1\n~2d\n>5: pwm = @ext.set_pwm(temp)\n^1m\n#1,2,3,4"
+    },
+    "savings": {
+      "ota_payload_bytes_saved_pct": 90.8,
+      "output_tokens_saved_pct": 81.8
+    }
+  },
+  "mcu_hardware_telemetry": {
+    "temp": 42,
+    "err": 0,
+    "pwm": 126,
+    "sram_bytes": 1193,
+    "ota_bytes": 82
+  },
+  "verified_on_static_mcu": true
+}

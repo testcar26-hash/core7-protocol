@@ -1,0 +1,2 @@
+state &1: bat -= 50; rollback 1 (~1d);
+state &2 [p < 1]: tx_ok = @ext.tx_lora(bat); flush ^1m;

@@ -1,0 +1,35 @@
+{
+  "timestamp_utc": "2026-12-23T07:21:35.609798+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "experiment": "Bare-Metal x86_64 Assembly Reverse-Engineering & Generation Duel",
+  "comparison": {
+    "raw_x86_64_asm_generated": {
+      "chars": 514,
+      "output_tokens": 197,
+      "thinking_tokens": 0
+    },
+    "core7_decompiled_script": {
+      "chars": 147,
+      "output_tokens": 80,
+      "thinking_tokens": 0,
+      "code": "#1-7:\n&1: sensor = sensor + 50\n&1: alarm = 1\n~2d\n>5: sensor = @ext.asm_guard(sensor)\n<1: power = power\n<1: pwm = @ext.asm_pwm(power)\n#1,2,3,4,5,6,7"
+    },
+    "savings": {
+      "chars_reduction_pct": 71.4,
+      "output_tokens_saved_pct": 59.4
+    }
+  },
+  "native_x86_64_execution_output": "📌 Шаг: sensor = 130\n📌 Шаг: alarm = 1\n💥 [~2d] ОТКАТ ПАМЯТИ на 2 шага за 150 нс!\n🔌 [ASM x86_64] asm_guard_calc(RDI=80) -> RAX=90\n📌 Шаг: sensor = 90\n📌 Шаг: power = 15\n🔌 [ASM x86_64] asm_pwm_scale(RDI=15) -> RAX=35\n📌 Шаг: pwm = 35\nJSON_OUT: {\"sensor\":90,\"alarm\":0,\"power\":15,\"pwm\":35,\"rollback_ns\":150}",
+  "verified_json_state": {
+    "sensor": 90,
+    "alarm": 0,
+    "power": 15,
+    "pwm": 35,
+    "rollback_ns": 150
+  },
+  "verified_on_bare_metal": true,
+  "self_correction_loop": {
+    "triggered_by": "QueueMismatchError: в блоке 6 команд, а в очереди # указано 7!",
+    "corrected_code": "#1-6:\n&1: sensor = sensor + 50\n&1: alarm = 1\n~2d\n>5: sensor = @ext.asm_guard(sensor)\n<1: power = power\n<1: pwm = @ext.asm_pwm(power)\n#1,2,3,4,5,6"
+  }
+}

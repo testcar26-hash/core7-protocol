@@ -1,0 +1,24 @@
+{
+  "timestamp_utc": "2026-12-21T15:22:45.180813+00:00",
+  "model": "gemini-3-flash-preview",
+  "api_latency_sec": 11.083,
+  "runtime_exec_ms": 120.786,
+  "queue_guard_triggered": false,
+  "attempts_used": 1,
+  "google_api_usage_metadata": {
+    "prompt_token_count": 366,
+    "thoughts_token_count": 2673,
+    "candidates_token_count": 152,
+    "total_token_count": 3191
+  },
+  "generated_core7_script": "#1-10:\n&1: team = team + 4\n&1: budget = budget - 6000\n&1: risk = risk + 35\n~3d\n&2: >5: cloud_save = @ext.optimize_cloud(budget)\n&2: >5: risk = risk - 3\n&3: <1: outsource_cost = @ext.hire_freelance(team)\n&3: <1: team = team + 2\n^1m\nfinal_budget = budget + cloud_save - outsource_cost\n#1,2,3,4,5,6,7,8,9,10",
+  "verified_runtime_output": {
+    "budget": 25000,
+    "team": 10,
+    "risk": 9,
+    "cloud_save": 1500,
+    "outsource_cost": 2200,
+    "final_budget": 24300
+  },
+  "assertion_passed": true
+}

@@ -1,0 +1,8 @@
+#1-6:
+&1: sensor = sensor + 50
+&1: alarm = 1
+~2d
+&2: >5: sensor = @ext.asm_guard(sensor)
+&3: <1: pwm = @ext.asm_pwm(power)
+^1m
+#1,2,3,4,5,6

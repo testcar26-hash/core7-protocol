@@ -1,0 +1,59 @@
+{
+  "timestamp_utc": "2026-12-22T12:49:47.697574+00:00",
+  "experiment": "Triad-Swarm Deterministic Orchestrator (Clean Single-Pass Run)",
+  "telemetry_comparison": {
+    "standard_json_swarm": {
+      "total_payload_chars": 298,
+      "prompt_tokens": 283,
+      "output_tokens": 147,
+      "thinking_tokens": 846,
+      "api_time_sec": 16.378,
+      "messages": [
+        {
+          "role": "Агент-Генератор",
+          "model": "gemini-3-flash-preview",
+          "payload": "{\n  \"budget\": 25000,\n  \"servers\": 30,\n  \"load_pct\": 95,\n  \"status\": \"proposed\"\n}"
+        },
+        {
+          "role": "Агент-Критик (Триада)",
+          "model": "gemini-3-flash-preview",
+          "payload": "{\n  \"audit_passed\": false,\n  \"reason\": \"load_pct 95 > 75\",\n  \"rollback_required\": {\n    \"budget\": 50000,\n    \"servers\": 10,\n    \"load_pct\": 40\n  }\n}"
+        },
+        {
+          "role": "Агент-Корректор",
+          "model": "gemini-3-flash-preview",
+          "payload": "{\"budget\": 40000, \"servers\": 15, \"load_pct\": 60, \"audit_passed\": true}"
+        }
+      ]
+    },
+    "core7_triad_orchestrator": {
+      "total_script_chars": 239,
+      "prompt_tokens": 367,
+      "output_tokens": 117,
+      "thinking_tokens": 2247,
+      "api_time_sec": 15.789,
+      "assembled_script": "&1: servers = servers * 3\n&1: budget = budget - 25000\n&1: load_pct = load_pct + 55\n&2: >5: audit_ok = @ext.triad_audit(load_pct)\n&2: >5: ~4d\n&3: >5: servers = servers + 5\n&3: >5: budget = budget - 10000\n&3: >5: load_pct = load_pct + 20\n^1m"
+    },
+    "savings": {
+      "inter_agent_traffic_chars_saved_pct": 19.8,
+      "output_tokens_saved_pct": 20.4
+    }
+  },
+  "orchestrator_rollback_telemetry": [
+    {
+      "steps": 4,
+      "latency_us": 22.181,
+      "restored_state": {
+        "budget": 50000,
+        "servers": 10,
+        "load_pct": 40
+      }
+    }
+  ],
+  "verified_final_swarm_memory": {
+    "budget": 40000,
+    "servers": 15,
+    "load_pct": 60
+  },
+  "assertion_passed": true
+}

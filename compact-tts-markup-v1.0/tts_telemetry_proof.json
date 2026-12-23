@@ -1,0 +1,22 @@
+{
+  "timestamp_utc": "2026-12-21T15:31:12.076153+00:00",
+  "source_run_model": "gemini-3-flash-preview",
+  "ssml_compile_ms": 1.57,
+  "verified_benchmark_telemetry": {
+    "natural_story_selectivity": {
+      "direct_ssml_out_tokens": 692,
+      "compact_c7_out_tokens": 318,
+      "output_tokens_saved_pct": 54.0,
+      "chars_comparison": "2099 vs 869"
+    },
+    "stress_test_100_homographs": {
+      "direct_ssml_out_tokens": 3996,
+      "compact_c7_out_tokens": 1473,
+      "output_tokens_saved_pct": 63.1,
+      "chars_comparison": "11708 vs 3393"
+    }
+  },
+  "compact_marked_text": "Утром старый смотритель открыл тяжелый замок$2|n и вошел в заброшенный замок$1|n на окраине города. Внутри пахло сыростью, а на дубовом столе лежал старинный атлас$1|n, сшитый из дорогого шелкового атласа$2|n. Смотритель знал, что эта книга стоит$1|v целое состояние, но она того стоит$1|v. За окном в сосновом бору$2|n шустрые белки$1|n прятали запасы на зиму, а на кухне повар уже взбивал яичные белки$2|n, проклиная свою работу как настоящую муку$1|n, пока на пол сыпалась белая мука$2|n. Часовые стрелки$1|n на башне замерли ровно в полдень, словно меткие стрелки$2|n перед выстрелом. Внизу под стенами темнела глубокая пропасть$1|n, в которой легко было пропасть$2|v навсегда. Над рекой начал парить$2|v густой туман, а в заброшенном соборе вдруг заиграл древний орган$2|n, словно невидимые духи$1|n леса$1|n вдохнули жизнь в каждый орган$1|n этого спящего здания.",
+  "compiled_valid_ssml": "<speak>Утром старый смотритель открыл тяжелый <prosody pitch=\"+1st\" rate=\"medium\"><sub alias=\"замо́к\">замок</sub></prosody> и вошел в заброшенный <prosody pitch=\"+1st\" rate=\"medium\"><sub alias=\"за́мок\">замок</sub></prosody> на окраине города. Внутри пахло сыростью, а на дубовом столе лежал старинный <prosody pitch=\"+1st\" rate=\"medium\"><sub alias=\"а́тлас\">атлас</sub></prosody>, сшитый из дорогого шелкового <prosody pitch=\"+1st\" rate=\"medium\"><sub alias=\"атла́са\">атласа</sub></prosody>. Смотритель знал, что эта книга <prosody pitch=\"0st\" rate=\"105%\"><sub alias=\"сто́ит\">стоит</sub></prosody> целое состояние, но она того <prosody pitch=\"0st\" rate=\"105%\"><sub alias=\"сто́ит\">стоит</sub></prosody>. За окном в сосновом <prosody pitch=\"+1st\" rate=\"medium\"><sub alias=\"бору́\">бору</sub></prosody> шустрые <prosody pitch=\"+1st\" rate=\"medium\"><sub alias=\"бе́лки\">белки</sub></prosody> прятали запасы на зиму, а на кухне повар уже взбивал яичные <prosody pitch=\"+1st\" rate=\"medium\"><sub alias=\"белки́\">белки</sub></prosody>, проклиная свою работу как настоящую <prosody pitch=\"+1st\" rate=\"medium\"><sub alias=\"му́ку\">муку</sub></prosody>, пока на пол сыпалась белая <prosody pitch=\"+1st\" rate=\"medium\"><sub alias=\"мука́\">мука</sub></prosody>. Часовые <prosody pitch=\"+1st\" rate=\"medium\"><sub alias=\"стре́лки\">стрелки</sub></prosody> на башне замерли ровно в полдень, словно меткие <prosody pitch=\"+1st\" rate=\"medium\"><sub alias=\"стрелки́\">стрелки</sub></prosody> перед выстрелом. Внизу под стенами темнела глубокая <prosody pitch=\"+1st\" rate=\"medium\"><sub alias=\"про́пасть\">пропасть</sub></prosody>, в которой легко было <prosody pitch=\"0st\" rate=\"105%\"><sub alias=\"пропа́сть\">пропасть</sub></prosody> навсегда. Над рекой начал <prosody pitch=\"0st\" rate=\"105%\"><sub alias=\"пари́ть\">парить</sub></prosody> густой туман, а в заброшенном соборе вдруг заиграл древний <prosody pitch=\"+1st\" rate=\"medium\"><sub alias=\"орга́н\">орган</sub></prosody>, словно невидимые <prosody pitch=\"+1st\" rate=\"medium\"><sub alias=\"ду́хи\">духи</sub></prosody> <prosody pitch=\"+1st\" rate=\"medium\"><sub alias=\"ле́са\">леса</sub></prosody> вдохнули жизнь в каждый <prosody pitch=\"+1st\" rate=\"medium\"><sub alias=\"о́рган\">орган</sub></prosody> этого спящего здания.</speak>",
+  "xml_valid": true
+}

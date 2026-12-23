@@ -1,0 +1,52 @@
+{
+  "timestamp_utc": "2026-12-23T11:17:02.791926+00:00",
+  "project": "Core-7 Protocol — Applied Roadmap & Benchmarks",
+  "mode": "live_api_gemini-3.5-flash-lite",
+  "track_1_edge_ai_lora": {
+    "runtime": "C99 static (0 bytes heap / no malloc, 1193 bytes SRAM)",
+    "scenarios": [
+      {
+        "name": "Autonomous Drone IMU Stabilization",
+        "lora_payload_bytes": 111,
+        "status": "VERIFIED"
+      },
+      {
+        "name": "Industrial Spindle Thermal Guard",
+        "lora_payload_bytes": 105,
+        "status": "VERIFIED"
+      },
+      {
+        "name": "Satellite IoT Beacon",
+        "lora_payload_bytes": 94,
+        "status": "VERIFIED"
+      }
+    ]
+  },
+  "track_2_json_tool_calling_bridge": {
+    "backward_compatibility": "JSON_IN -> Core7_Execution -> JSON_OUT (PASSED)",
+    "json_tool_calling_chars": 1036,
+    "core7_orchestration_chars": 169,
+    "traffic_reduction_pct": 83.7,
+    "local_execution_with_rollback_us": 99.96,
+    "verified_output_json": {
+      "order_id": "ORD-77",
+      "price": 1000,
+      "discount": 200,
+      "status": "COMMITTED",
+      "final_price": 800
+    }
+  },
+  "track_3_sft_grpo_dataset_and_verifier": {
+    "dataset_file": "core7_sft_rl_starter.jsonl",
+    "samples_generated": 100,
+    "positive_reward_score": 1.0,
+    "negative_reward_score_on_queue_error": 0.0,
+    "negative_error_caught": "QueueMismatch(5!=6)"
+  },
+  "live_api_tool_calling_duel": {
+    "model": "gemini-3.5-flash-lite",
+    "json_tool_calling_output_tokens": 202,
+    "core7_output_tokens": 87,
+    "output_tokens_saved_pct": 56.9
+  }
+}
