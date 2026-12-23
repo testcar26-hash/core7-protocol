@@ -19,3 +19,4 @@ python3 verify_env.py
 
 ## Лицензия
 MIT — свободно используйте, форкайте и интегрируйте в свои агентские пайплайны.
+https://colab.research.google.com/drive/1pxKhPjAvsgLUlmf-rEMxlpKOzmIb20XM?usp=sharing
