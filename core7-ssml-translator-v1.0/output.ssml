@@ -1,0 +1,5 @@
+<speak version="1.0" xmlns="http://w3.org" xml:lang="ru-RU">
+  <prosody rate="medium" pitch="default">
+    Мы подошли к воротам, где висел тяжелый <sub alias="з+амок" data-role="n">замок</sub>, а за стеной возвышался старинный <sub alias="з+амок" data-role="n">замок</sub> на краю утеса. <break time="450ms"/> Внизу зияла глубокая <sub alias="пр+опасть" data-role="n">пропасть</sub> <break time="350ms"/> здесь легко было пропасть без вести. <break time="450ms"/> Для ютубера ручная расстановка ударений в XML <break time="350ms"/> это настоящая <sub alias="м+ука" data-role="n">мука</sub>, но пшеничная <sub alias="мук+а" data-role="n">мука</sub> для пирога уже на столе.
+  </prosody>
+</speak>
