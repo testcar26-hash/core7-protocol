@@ -1,0 +1,27 @@
+{
+  "timestamp_utc": "2026-12-29T17:13:34.356917+00:00",
+  "benchmark": "Multimodal JSON Bridge & Modular Scaling Verification (0 API Tokens)",
+  "results": [
+    {
+      "scenario": "Light_2Vars_2Modules",
+      "status": "PASSED",
+      "exec_us": 465.57,
+      "ram_delta_kb": 0.0
+    },
+    {
+      "scenario": "Heavy_15Vars_5Modules_Rollback",
+      "status": "PASSED",
+      "exec_us": 1902.57,
+      "ram_delta_kb": 0.0
+    },
+    {
+      "scenario": "HotDetach_DownTo_2Modules",
+      "status": "PASSED",
+      "exec_us": 992.88
+    },
+    {
+      "scenario": "NegativeTest_DetachedModuleGuard",
+      "status": "BLOCKED_SAFELY"
+    }
+  ]
+}
